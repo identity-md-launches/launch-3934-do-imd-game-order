@@ -1,0 +1,18 @@
+{
+  "name": "kerbside-courier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An open-world courier driving game for the browser.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "validate": "node scripts/validate-all.mjs",
+    "preview": "node scripts/preview.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

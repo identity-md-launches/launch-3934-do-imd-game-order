@@ -1,0 +1,21 @@
+{
+  "id": "red-mesa",
+  "name": "Red Mesa",
+  "description": "Sandy roads with loose grip, a big map and a tight clock.",
+  "theme": "dunes",
+  "seed": 424242,
+  "gridSize": 10,
+  "blockSize": 400,
+  "roadWidth": 88,
+  "buildingDensity": 0.35,
+  "treeDensity": 0.3,
+  "coins": 50,
+  "deliveries": 10,
+  "startTime": 85,
+  "timePerDelivery": 45,
+  "timeDecay": 3,
+  "minDistance": 4,
+  "traffic": 12,
+  "trafficGrowth": 2,
+  "grip": 0.7
+}

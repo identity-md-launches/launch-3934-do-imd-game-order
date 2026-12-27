@@ -1,0 +1,21 @@
+{
+  "id": "harbor-town",
+  "name": "Harbor Town",
+  "description": "Tidy blocks, wide roads and light traffic. A gentle first shift.",
+  "theme": "harbor",
+  "seed": 1201,
+  "gridSize": 6,
+  "blockSize": 360,
+  "roadWidth": 96,
+  "buildingDensity": 0.85,
+  "treeDensity": 0.25,
+  "coins": 40,
+  "deliveries": 8,
+  "startTime": 75,
+  "timePerDelivery": 40,
+  "timeDecay": 2,
+  "minDistance": 2,
+  "traffic": 6,
+  "trafficGrowth": 1,
+  "grip": 1
+}

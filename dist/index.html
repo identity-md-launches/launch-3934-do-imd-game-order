@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kerbside Courier: an open-town driving game</title>
+    <meta name="description" content="Drive anywhere in an open town, grab coins and deliver parcels before the clock runs out. Plays with keys, mouse or a phone held sideways." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kerbside Courier" />
+    <meta property="og:description" content="Drive anywhere in an open town, grab coins and deliver parcels before the clock runs out." />
+    <meta property="og:image" content="cover.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14171c" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="game" role="img" aria-label="Top-down view of the town and your delivery van"></canvas>
+
+    <div id="hud" class="hud" hidden>
+      <dl class="stats">
+        <div class="stat" id="stat-time"><dt>Time</dt><dd id="hud-time">0:00</dd></div>
+        <div class="stat"><dt>Parcels</dt><dd id="hud-tasks">0/0</dd></div>
+        <div class="stat"><dt>Coins</dt><dd id="hud-coins">0/0</dd></div>
+        <div class="stat"><dt>Damage</dt><dd id="hud-damage">0%</dd></div>
+        <div class="stat stat-wide"><dt>Speed</dt><dd id="hud-speed">0 km/h</dd></div>
+      </dl>
+      <p id="objective" class="objective"></p>
+    </div>
+
+    <div class="corner">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path class="cross" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+
+    <div id="touch" class="touch" hidden>
+      <div class="pad pad-left">
+        <button class="pad-btn" data-key="left" type="button" aria-label="Steer left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button class="pad-btn" data-key="right" type="button" aria-label="Steer right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+      <div class="pad pad-right">
+        <button class="pad-btn pad-small" data-key="drift" type="button">Drift</button>
+        <button class="pad-btn" data-key="down" type="button">Brake</button>
+        <button class="pad-btn pad-gas" data-key="up" type="button">Gas</button>
+      </div>
+    </div>
+
+    <p id="rotate" class="rotate" hidden>Turn your phone sideways for a wider view of the road.</p>
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+    <main id="menu" class="screen">
+      <div class="panel menu-panel">
+        <h1>Kerbside Courier</h1>
+        <p class="lead">Drive anywhere in town, grab coins and deliver parcels before the clock runs out.</p>
+        <fieldset class="levels">
+          <legend>Choose a town</legend>
+          <div id="level-list" class="level-list"><p class="muted">Loading towns…</p></div>
+        </fieldset>
+        <p id="level-desc" class="muted level-desc"></p>
+        <button id="btn-start" class="btn btn-primary" type="button" disabled>Start driving</button>
+        <p class="muted keys">Arrows or WASD drive, Space drifts, P pauses. Hold the mouse to drive toward it, or use the on-screen pedals.</p>
+      </div>
+    </main>
+
+    <section id="pause" class="screen" hidden aria-labelledby="pause-title">
+      <div class="panel">
+        <h2 id="pause-title">Paused</h2>
+        <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+        <button id="btn-restart" class="btn" type="button">Restart (R)</button>
+        <button id="btn-menu" class="btn" type="button">Leave for menu</button>
+      </div>
+    </section>
+
+    <section id="end" class="screen" hidden aria-labelledby="end-title">
+      <div class="panel">
+        <h2 id="end-title">Shift over</h2>
+        <p id="end-reason" class="lead"></p>
+        <dl class="results">
+          <div><dt>Parcels delivered</dt><dd id="end-tasks">0</dd></div>
+          <div><dt>Coins collected</dt><dd id="end-coins">0</dd></div>
+          <div><dt>Score</dt><dd id="end-score">0</dd></div>
+          <div><dt>Best in this town</dt><dd id="end-best">0</dd></div>
+        </dl>
+        <button id="btn-again" class="btn btn-primary" type="button">Play again (R)</button>
+        <button id="btn-next" class="btn" type="button" hidden>Next town</button>
+        <button id="btn-end-menu" class="btn" type="button">Menu</button>
+      </div>
+    </section>
+  </body>
+</html>
